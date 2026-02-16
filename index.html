@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Fantasma Sensi 4.0 👻</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(135deg,#0a001a,#3a0066,#000);
+color:white;
+text-align:center;
+}
+
+/* LOADING */
+#loadingScreen{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+}
+
+.loading-bar{
+width:80%;
+height:25px;
+background:#222;
+border-radius:20px;
+overflow:hidden;
+margin-top:20px;
+}
+
+.loading-fill{
+height:100%;
+width:0%;
+background:linear-gradient(90deg,#00ff88,#a020f0);
+}
+
+#ativarBtn{
+margin-top:20px;
+padding:12px 25px;
+background:#00ff88;
+color:black;
+font-weight:bold;
+border:none;
+border-radius:25px;
+display:none;
+}
+
+#app{display:none;}
+
+h1{
+padding:20px;
+text-shadow:0 0 15px #a020f0;
+}
+
+.menu{
+background:linear-gradient(90deg,#2a003f,#000);
+padding:15px;
+}
+
+/* BOTÕES PADRÃO */
+.menu button,
+.famosos button,
+.gerarBtn{
+background:linear-gradient(135deg,#a020f0,#000);
+color:white;
+padding:12px 18px;
+margin:10px;
+border:none;
+border-radius:25px;
+font-weight:bold;
+box-shadow:0 0 10px #a020f0;
+transition:0.3s;
+cursor:pointer;
+}
+
+.menu button:hover,
+.famosos button:hover,
+.gerarBtn:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px #a020f0;
+}
+
+.section{display:none;padding:20px;}
+
+.card{
+background:rgba(255,255,255,0.05);
+padding:20px;
+border-radius:15px;
+margin:20px;
+}
+
+input{
+padding:10px;
+border-radius:10px;
+border:none;
+width:80%;
+}
+
+.ranking-item{
+padding:10px;
+margin:8px;
+background:#111;
+border-radius:12px;
+box-shadow:0 0 8px #a020f0;
+}
+
+.barra{
+width:100%;
+height:20px;
+background:#222;
+border-radius:10px;
+margin-top:10px;
+}
+
+.barra-interna{
+height:100%;
+border-radius:10px;
+background:linear-gradient(90deg,#00ff88,#a020f0);
+}
+</style>
+</head>
+
+<body>
+
+<div id="loadingScreen">
+<h2>👻 Ativando Fantasma Sensi...</h2>
+<div class="loading-bar">
+<div class="loading-fill" id="loadingFill"></div>
+</div>
+<button id="ativarBtn" onclick="ativar()">ATIVAR 👻</button>
+</div>
+
+<div id="app">
+
+<h1>👻 FANTASMA SENSI 4.0 👻</h1>
+
+<div class="menu">
+<button onclick="mostrar('aleatoria')">ALEATÓRIA</button>
+<button onclick="mostrar('famosos')">FAMOSOS</button>
+<button onclick="mostrar('ranking')">RANKING</button>
+<button onclick="mostrar('seucelular')">SENSI PARA SEU CELULAR</button>
+<button onclick="mostrar('apostado')">APOSTADO</button>
+<button onclick="mostrar('especial')">SENSI ESPECIAL</button>
+</div>
+
+<!-- ALEATORIA -->
+<div id="aleatoria" class="section">
+<h2>🎲 Aleatória</h2>
+<div class="card">
+<button class="gerarBtn" onclick="gerarAleatoria()">GERAR</button>
+<div id="resultadoAleatoria"></div>
+</div>
+</div>
+
+<!-- FAMOSOS -->
+<div id="famosos" class="section">
+<h2>👑 Todos os Famosos</h2>
+<div class="card famosos">
+
+<button onclick="gerarFamoso('Fantasma FF','EXTREMA CAPA')">Fantasma FF</button>
+<button onclick="gerarFamoso('Phzin','CAPA')">Phzin</button>
+<button onclick="gerarFamoso('Nobru','CONTROLADA')">Nobru</button>
+<button onclick="gerarFamoso('Bak','RUSH')">Bak</button>
+<button onclick="gerarFamoso('Marechal','PRECISÃO')">Marechal</button>
+<button onclick="gerarFamoso('Freitas','AGRESSIVO')">Freitas</button>
+<button onclick="gerarFamoso('Sadx','RÁPIDA')">Sadx</button>
+<button onclick="gerarFamoso('Xauan','BALANCEADA')">Xauan</button>
+<button onclick="gerarFamoso('BlackN444','RUSH CAPA')">BlackN444</button>
+<button onclick="gerarFamoso('Two9','AGRESSIVO')">Two9</button>
+<button onclick="gerarFamoso('Apelapato','PRECISO')">Apelapato</button>
+<button onclick="gerarFamoso('Manomax','RUSH')">Manomax</button>
+<button onclick="gerarFamoso('Ldzinn','CAPA RÁPIDA')">Ldzinn</button>
+<button onclick="gerarFamoso('Mandela','BALANCEADA')">Mandela</button>
+<button onclick="gerarFamoso('Yelow','RUSH INSANO')">Yelow</button>
+
+<div id="resultadoFamoso"></div>
+</div>
+</div>
+
+<!-- RANKING -->
+<div id="ranking" class="section">
+<h2>🏆 Ranking Oficial</h2>
+<div class="card">
+<div class="ranking-item">🥇 Fantasma FF 👻🔥</div>
+<div class="ranking-item">🥈 Ldzinn</div>
+<div class="ranking-item">🥉 Yelow</div>
+<div class="ranking-item">4️⃣ Phzin</div>
+<div class="ranking-item">5️⃣ BlackN444</div>
+<div class="ranking-item">6️⃣ Bak</div>
+<div class="ranking-item">7️⃣ Two9</div>
+<div class="ranking-item">8️⃣ Nobru</div>
+<div class="ranking-item">9️⃣ Marechal</div>
+<div class="ranking-item">🔟 Freitas</div>
+<div class="ranking-item">11️⃣ Sadx</div>
+<div class="ranking-item">12️⃣ Xauan</div>
+<div class="ranking-item">13️⃣ Apelapato</div>
+<div class="ranking-item">14️⃣ Manomax</div>
+<div class="ranking-item">15️⃣ Mandela</div>
+</div>
+</div>
+
+<!-- SEU CELULAR -->
+<div id="seucelular" class="section">
+<h2>📱 Sensi para seu Celular</h2>
+<div class="card">
+<input type="text" id="nomeCelular" placeholder="Digite o nome do celular">
+<br><br>
+<button class="gerarBtn" onclick="gerarSeuCelular()">GERAR SENSI</button>
+<div id="resultadoSeuCelular"></div>
+</div>
+</div>
+
+<!-- APOSTADO -->
+<div id="apostado" class="section">
+<h2>🔥 APOSTADO - Melhor do Mundo</h2>
+<div class="card">
+DPI: 620<br>
+Tamanho do Botão: 65<br><br>
+Geral: 198<br>
+Red Dot: 195<br>
+2x: 190<br>
+4x: 180<br>
+AWM: 170<br>
+Olhadinha: 192
+</div>
+</div>
+
+<!-- ESPECIAL -->
+<div id="especial" class="section">
+<h2>👻 SENSI ESPECIAL</h2>
+<div class="card">
+<b>COLE NO GOOGLE PARA DEEBLOQUEAR</b><br><br>
+https://www.tiktok.com/@fantasmasensi8?_r=1&_t=ZS-93yTrvOCi2S
+<br><br>
+🔥 Melhor Sensi Especial 🔥<br><br>
+DPI: 630<br>
+Tamanho do Botão: 70<br><br>
+Geral: 200<br>
+Red Dot: 198<br>
+2x: 193<br>
+4x: 185<br>
+AWM: 175<br>
+Olhadinha: 195
+</div>
+</div>
+
+</div>
+
+<script>
+
+let p=0;
+let load=setInterval(()=>{
+p++;
+document.getElementById("loadingFill").style.width=p+"%";
+if(p>=100){
+clearInterval(load);
+document.getElementById("ativarBtn").style.display="block";
+}
+},20);
+
+function ativar(){
+document.getElementById("loadingScreen").style.display="none";
+document.getElementById("app").style.display="block";
+}
+
+function mostrar(secao){
+document.querySelectorAll(".section").forEach(s=>s.style.display="none");
+document.getElementById(secao).style.display="block";
+}
+
+function gerarNumero(){ return 120 + Math.floor(Math.random()*81); }
+function gerarDPI(){ return 500 + Math.floor(Math.random()*200); }
+function gerarBotao(){ return 40 + Math.floor(Math.random()*40); }
+
+function montarResultado(s,titulo,id){
+let media=Math.floor((s.geral+s.red+s.x2+s.x4+s.awm+s.olho)/12);
+document.getElementById(id).innerHTML=
+`🔥 ${titulo}<br><br>
+DPI: ${s.dpi}<br>
+Tamanho do Botão: ${s.botao}<br><br>
+Geral: ${s.geral}<br>
+Red Dot: ${s.red}<br>
+2x: ${s.x2}<br>
+4x: ${s.x4}<br>
+AWM: ${s.awm}<br>
+Olhadinha: ${s.olho}
+<div class="barra">
+<div class="barra-interna" style="width:${media}%"></div>
+</div>`;
+}
+
+function gerarAleatoria(){
+montarResultado({
+geral:gerarNumero(),
+red:gerarNumero(),
+x2:gerarNumero(),
+x4:gerarNumero(),
+awm:gerarNumero(),
+olho:gerarNumero(),
+dpi:gerarDPI(),
+botao:gerarBotao()
+},"ALEATÓRIA","resultadoAleatoria");
+}
+
+function gerarFamoso(nome,estilo){
+montarResultado({
+geral:gerarNumero(),
+red:gerarNumero(),
+x2:gerarNumero(),
+x4:gerarNumero(),
+awm:gerarNumero(),
+olho:gerarNumero(),
+dpi:gerarDPI(),
+botao:gerarBotao()
+},nome+" - "+estilo,"resultadoFamoso");
+}
+
+function gerarSeuCelular(){
+let nome=document.getElementById("nomeCelular").value;
+if(nome===""){ alert("Digite o nome do celular!"); return; }
+
+montarResultado({
+geral:gerarNumero(),
+red:gerarNumero(),
+x2:gerarNumero(),
+x4:gerarNumero(),
+awm:gerarNumero(),
+olho:gerarNumero(),
+dpi:gerarDPI(),
+botao:gerarBotao()
+},"SENSI PARA "+nome.toUpperCase(),"resultadoSeuCelular");
+}
+
+</script>
+
+</body>
+</html>
